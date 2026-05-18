@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F8F9FA">
+
+    <!-- Time display -->
+    <TextView
+        android:id="@+id/tvStopwatch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="00:00.00"
+        android:textSize="68sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:textColor="#263238"
+        android:fontFamily="monospace"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Buttons -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="24dp">
+        <Button android:id="@+id/btnSwStart" android:layout_width="0dp"
+            android:layout_height="52dp" android:layout_weight="1"
+            android:text="INICIAR" android:textSize="13sp" android:layout_marginEnd="6dp"
+            style="@style/Widget.MaterialComponents.Button"/>
+        <Button android:id="@+id/btnSwLap" android:layout_width="0dp"
+            android:layout_height="52dp" android:layout_weight="1"
+            android:text="LAP" android:textSize="13sp" android:layout_marginEnd="6dp"
+            android:enabled="false"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        <Button android:id="@+id/btnSwReset" android:layout_width="0dp"
+            android:layout_height="52dp" android:layout_weight="1"
+            android:text="RESET" android:textSize="13sp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+    </LinearLayout>
+
+    <!-- Laps header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="8dp"
+        android:paddingBottom="6dp">
+        <TextView android:layout_width="40dp" android:layout_height="wrap_content"
+            android:text="#" android:textStyle="bold" android:textColor="#546E7A" android:textSize="13sp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Parcial" android:textStyle="bold"
+            android:textColor="#546E7A" android:textSize="13sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Acumulado" android:textStyle="bold" android:textColor="#546E7A"
+            android:textSize="13sp"/>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="#CFD8DC" android:layout_marginBottom="4dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLaps"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+</LinearLayout>

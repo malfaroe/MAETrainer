@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F8F9FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp">
+
+        <!-- Phase label -->
+        <TextView
+            android:id="@+id/tvPhase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LISTO"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="18dp"
+            android:background="#263238"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Countdown -->
+        <TextView
+            android:id="@+id/tvCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--"
+            android:textSize="100sp"
+            android:textStyle="bold"
+            android:textColor="#263238"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Round indicator -->
+        <TextView
+            android:id="@+id/tvRound"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ronda 0 / 6"
+            android:textSize="20sp"
+            android:textColor="#546E7A"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Config section -->
+        <LinearLayout
+            android:id="@+id/configSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#ECEFF1"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp">
+
+            <!-- Work row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="14dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Trabajo (seg)" android:textSize="16sp"
+                    android:textColor="#37474F"/>
+                <Button android:id="@+id/btnWorkMinus" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="-" android:textSize="22sp"
+                    android:padding="0dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+                <TextView android:id="@+id/tvWork" android:layout_width="60dp"
+                    android:layout_height="wrap_content" android:text="20" android:textSize="20sp"
+                    android:gravity="center" android:textStyle="bold" android:textColor="#263238"/>
+                <Button android:id="@+id/btnWorkPlus" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="+" android:textSize="22sp"
+                    android:padding="0dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+            </LinearLayout>
+
+            <!-- Rest row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="14dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Descanso (seg)" android:textSize="16sp"
+                    android:textColor="#37474F"/>
+                <Button android:id="@+id/btnRestMinus" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="-" android:textSize="22sp"
+                    android:padding="0dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+                <TextView android:id="@+id/tvRest" android:layout_width="60dp"
+                    android:layout_height="wrap_content" android:text="10" android:textSize="20sp"
+                    android:gravity="center" android:textStyle="bold" android:textColor="#263238"/>
+                <Button android:id="@+id/btnRestPlus" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="+" android:textSize="22sp"
+                    android:padding="0dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+            </LinearLayout>
+
+            <!-- Rounds row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Rondas" android:textSize="16sp"
+                    android:textColor="#37474F"/>
+                <Button android:id="@+id/btnRoundsMinus" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="-" android:textSize="22sp"
+                    android:padding="0dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+                <TextView android:id="@+id/tvRounds" android:layout_width="60dp"
+                    android:layout_height="wrap_content" android:text="6" android:textSize="20sp"
+                    android:gravity="center" android:textStyle="bold" android:textColor="#263238"/>
+                <Button android:id="@+id/btnRoundsPlus" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="+" android:textSize="22sp"
+                    android:padding="0dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Action buttons -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnStart" android:layout_width="0dp"
+                android:layout_height="56dp" android:layout_weight="1"
+                android:text="INICIAR" android:textSize="16sp" android:layout_marginEnd="8dp"
+                style="@style/Widget.MaterialComponents.Button"/>
+            <Button android:id="@+id/btnReset" android:layout_width="0dp"
+                android:layout_height="56dp" android:layout_weight="1"
+                android:text="REINICIAR" android:textSize="16sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

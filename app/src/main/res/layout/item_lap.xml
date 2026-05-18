@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="8dp"
+    android:gravity="center_vertical">
+
+    <TextView android:id="@+id/tvLapNum"
+        android:layout_width="40dp" android:layout_height="wrap_content"
+        android:textColor="#546E7A" android:textSize="14sp"/>
+
+    <TextView android:id="@+id/tvLapTime"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:textColor="#263238"
+        android:textSize="16sp" android:fontFamily="monospace"/>
+
+    <TextView android:id="@+id/tvLapTotal"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#90A4AE" android:textSize="14sp" android:fontFamily="monospace"/>
+
+</LinearLayout>
