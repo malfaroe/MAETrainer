@@ -7,12 +7,12 @@ import kotlin.math.*
 
 class SoundPlayer {
 
-    fun playWork()     = playTone(440f, 220)
-    fun playRest()     = playTone(294f, 220)
+    fun playWork()     = playTone(440f, 2000)
+    fun playRest()     = playTone(294f, 2000)
     fun playComplete() = Thread {
-        playToneSync(440f, 160); Thread.sleep(60)
-        playToneSync(523f, 160); Thread.sleep(60)
-        playToneSync(659f, 280)
+        playToneSync(440f, 600); Thread.sleep(80)
+        playToneSync(523f, 600); Thread.sleep(80)
+        playToneSync(659f, 720)
     }.start()
 
     private fun playTone(freq: Float, ms: Int) = Thread { playToneSync(freq, ms) }.start()
@@ -24,7 +24,7 @@ class SoundPlayer {
         val attack  = (rate * 0.008).toInt()
         for (i in buf.indices) {
             val env = (if (i < attack) i.toDouble() / attack else 1.0) * exp(-4.5 * i / n)
-            buf[i]  = (env * sin(2.0 * PI * freq * i / rate) * 0.5 * Short.MAX_VALUE).toInt().toShort()
+            buf[i]  = (env * sin(2.0 * PI * freq * i / rate) * 0.95 * Short.MAX_VALUE).toInt().toShort()
         }
         try {
             val track = AudioTrack.Builder()
