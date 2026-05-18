@@ -10,3 +10,4 @@ class PagerAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity) 
         if (position == 0) TabataFragment() else StopwatchFragment()
 }
 
+

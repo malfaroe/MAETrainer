@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.tabs.TabLayoutMediator
-import com.tabatatimer.databinding.ActivityMainBinding
+import com.maetrainer.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
@@ -22,4 +22,5 @@ class MainActivity : AppCompatActivity() {
         }.attach()
     }
 }
+
 

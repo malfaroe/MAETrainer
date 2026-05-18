@@ -10,8 +10,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.tabatatimer.databinding.FragmentStopwatchBinding
-import com.tabatatimer.databinding.ItemLapBinding
+import com.maetrainer.databinding.FragmentStopwatchBinding
+import com.maetrainer.databinding.ItemLapBinding
 
 class StopwatchFragment : Fragment() {
 
@@ -112,4 +112,5 @@ class StopwatchFragment : Fragment() {
         }
     }
 }
+
 

@@ -7,7 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.tabatatimer.databinding.FragmentTabataBinding
+import com.maetrainer.databinding.FragmentTabataBinding
 
 class TabataFragment : Fragment() {
 
@@ -160,4 +160,5 @@ class TabataFragment : Fragment() {
         _binding = null
     }
 }
+
 
