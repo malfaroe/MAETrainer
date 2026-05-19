@@ -8,7 +8,10 @@ import kotlin.math.*
 class SoundPlayer {
 
     fun playWork()     = playTone(440f, 2000)
-    fun playRest()     = playTone(294f, 2000)
+    fun playRest()     = Thread {
+        playToneSync(659f, 700); Thread.sleep(80)
+        playToneSync(392f, 700)
+    }.start()
     fun playComplete() = Thread {
         playToneSync(440f, 600); Thread.sleep(80)
         playToneSync(523f, 600); Thread.sleep(80)
