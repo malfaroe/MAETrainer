@@ -7,7 +7,8 @@ android {
     compileSdk 34
     defaultConfig {
         applicationId "com.maetrainer"
-        minSdk 26
+        minSdk 16
+        multiDexEnabled true
         targetSdk 34
         versionCode 1
         versionName "1.0"
@@ -20,10 +21,11 @@ android {
     kotlinOptions { jvmTarget = '17' }
 }
 dependencies {
+    implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.11.0'
-    implementation 'androidx.core:core-ktx:1.12.0'
-    implementation 'androidx.fragment:fragment-ktx:1.6.2'
+    implementation 'com.google.android.material:material:1.6.1'
+    implementation 'androidx.core:core-ktx:1.9.0'
+    implementation 'androidx.fragment:fragment-ktx:1.5.7'
     implementation 'androidx.viewpager2:viewpager2:1.0.0'
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
 }

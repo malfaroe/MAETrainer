@@ -1,7 +1,7 @@
 ﻿package com.maetrainer
 
-import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
 import kotlin.math.*
 
@@ -30,19 +30,13 @@ class SoundPlayer {
             buf[i]  = (env * sin(2.0 * PI * freq * i / rate) * 0.95 * Short.MAX_VALUE).toInt().toShort()
         }
         try {
-            val track = AudioTrack.Builder()
-                .setAudioAttributes(AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build())
-                .setAudioFormat(AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(rate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build())
-                .setBufferSizeInBytes(n * 2)
-                .setTransferMode(AudioTrack.MODE_STATIC)
-                .build()
+            // Constructor clasico: AudioTrack.Builder no existe antes de Android 6.
+            @Suppress("DEPRECATION")
+            val track = AudioTrack(
+                AudioManager.STREAM_MUSIC, rate,
+                AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
+                n * 2, AudioTrack.MODE_STATIC
+            )
             track.write(buf, 0, n)
             track.play()
             Thread.sleep(ms.toLong() + 40)
